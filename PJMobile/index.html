@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2E6B4F">
+  <meta name="description" content="Rota Mineira - guia de roteiros e turismo local em Minas Gerais">
+  <title>Rota Mineira</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Rota Mineira</h1>
+    <input id="busca" type="search" placeholder="Buscar destino..." aria-label="Buscar destino">
+  </header>
+
+  <nav class="filtros" id="filtros" aria-label="Categorias">
+    <button class="filtro ativo" data-cat="Todos">Todos</button>
+    <button class="filtro" data-cat="Cidades históricas">Cidades históricas</button>
+    <button class="filtro" data-cat="Natureza">Natureza</button>
+    <button class="filtro" data-cat="Gastronomia">Gastronomia</button>
+    <button class="filtro" data-cat="Aventura">Aventura</button>
+  </nav>
+
+  <main>
+    <h2 id="titulo-secao">Destinos</h2>
+    <section id="lista" class="grade" aria-live="polite"></section>
+    <p id="vazio" class="vazio" hidden>Nenhum destino encontrado.</p>
+  </main>
+
+  <nav class="menu-inferior" aria-label="Menu principal">
+    <button id="btn-inicio" class="ativo">Início</button>
+    <button id="btn-favoritos">Favoritos</button>
+  </nav>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-conteudo">
+      <button id="fechar" class="fechar" aria-label="Fechar">&times;</button>
+      <img id="modal-img" alt="">
+      <div class="modal-texto">
+        <h3 id="modal-titulo"></h3>
+        <p id="modal-cat" class="selo"></p>
+        <p id="modal-desc"></p>
+        <ul id="modal-info"></ul>
+        <div class="modal-acoes">
+          <a id="modal-mapa" class="botao" target="_blank" rel="noopener">Abrir no mapa</a>
+          <button id="modal-fav" class="botao secundario"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

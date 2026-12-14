@@ -1,0 +1,193 @@
+:root {
+  --verde: #2E6B4F;
+  --terracota: #C4623A;
+  --dourado: #E0A83B;
+  --creme: #FAF6EE;
+  --grafite: #2B2B2B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--creme);
+  color: var(--grafite);
+  padding-bottom: 70px;
+}
+
+.topbar {
+  background: var(--verde);
+  color: #fff;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar h1 { font-size: 1.4rem; margin-bottom: 10px; }
+.topbar input {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  scrollbar-width: none;
+}
+.filtros::-webkit-scrollbar { display: none; }
+.filtro {
+  flex: none;
+  padding: 10px 16px;
+  border: 2px solid var(--verde);
+  background: transparent;
+  color: var(--verde);
+  border-radius: 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.filtro.ativo { background: var(--verde); color: #fff; }
+
+main { padding: 0 16px 16px; max-width: 1100px; margin: 0 auto; }
+main h2 { margin: 8px 0 12px; color: var(--verde); }
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--verde), var(--terracota));
+  display: block;
+}
+.card-corpo { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card h3 { font-size: 1.15rem; color: var(--verde); }
+.card p { font-size: 0.95rem; line-height: 1.4; }
+
+.selo {
+  display: inline-block;
+  background: var(--dourado);
+  color: var(--grafite);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.fav {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #aaa;
+  min-width: 44px;
+  min-height: 44px;
+}
+.fav.ativo { color: var(--dourado); }
+
+.botao {
+  display: inline-block;
+  background: var(--terracota);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  min-height: 44px;
+}
+.botao.secundario { background: var(--verde); }
+.card .botao { margin-top: auto; }
+
+.vazio { text-align: center; padding: 32px 0; color: #777; }
+
+.menu-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  z-index: 10;
+}
+.menu-inferior button {
+  flex: 1;
+  padding: 16px 0;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #666;
+  cursor: pointer;
+}
+.menu-inferior button.ativo { color: var(--verde); font-weight: 700; border-top: 3px solid var(--verde); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+.modal[hidden] { display: none; }
+.modal-conteudo {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-conteudo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--verde); }
+.modal-texto { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.modal-texto h3 { color: var(--verde); font-size: 1.4rem; }
+.modal-texto ul { padding-left: 20px; line-height: 1.6; }
+.modal-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.fechar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Tablets: 2 colunas */
+@media (min-width: 600px) {
+  .grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Telas maiores: 3 colunas */
+@media (min-width: 960px) {
+  .grade { grid-template-columns: repeat(3, 1fr); }
+}
